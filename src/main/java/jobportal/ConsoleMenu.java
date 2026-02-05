@@ -22,7 +22,6 @@ public class ConsoleMenu implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // ✅ добавляем стартовые данные только 1 раз
         jobService.create(new Job("Website", 500));
         jobService.create(new Job("Mobile App", 800));
 
@@ -38,7 +37,7 @@ public class ConsoleMenu implements CommandLineRunner {
 
         while (true) {
             System.out.println("""
-                === Job Portal Menu (Scanner) ===
+                Job Portal Menu (Scanner)
                 1) Add job
                 2) Show jobs (sorted budgetDesc)
                 3) Filter jobs by min budget

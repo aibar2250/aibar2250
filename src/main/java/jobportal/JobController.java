@@ -14,7 +14,6 @@ public class JobController {
         this.service = service;
     }
 
-    // GET /api/jobs?q=web&minBudget=300&sort=budgetDesc
     @GetMapping
     public List<Job> list(
             @RequestParam(required = false) String q,
@@ -24,8 +23,6 @@ public class JobController {
         return service.list(q, minBudget, sort);
     }
 
-    // POST /api/jobs
-    // { "title": "Website", "budget": 500 }
     @PostMapping
     public Job create(@RequestBody Job job) {
         return service.create(job);

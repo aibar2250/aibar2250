@@ -13,10 +13,9 @@ public class AppConfig {
 
     @Bean
     public DataSource dataSource() {
-        // ⚠️ поменяй под свой Postgres:
         String url = "jdbc:postgresql://localhost:5432/jobportal_db";
         String user = "postgres";
-        String pass = "1234"; // <-- твой пароль
+        String pass = "1234";
 
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setDriverClassName("org.postgresql.Driver");
@@ -29,7 +28,6 @@ public class AppConfig {
     @Bean
     public HibernatePropertiesCustomizer hibernateCustomizer() {
         return (Map<String, Object> props) -> {
-            // ВАЖНО: чтобы Hibernate НЕ создавал таблицы сам (раз ты делаешь SQL)
             props.put("hibernate.hbm2ddl.auto", "none");
         };
     }
